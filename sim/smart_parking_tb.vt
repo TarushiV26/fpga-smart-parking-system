@@ -1,0 +1,70 @@
+
+`timescale 1ns / 1ps
+
+module smart_parking_tb;
+
+    reg clk;
+    reg reset;
+    reg entry_btn;
+    reg exit_btn;
+
+    wire [3:0] slot_led;
+    wire available_led;
+    wire full_led;
+    wire [3:0] slot_led_en;
+    wire available_led_en;
+    wire full_led_en;
+    wire clk_en;
+
+    main dut (
+        .clk(clk),
+        .clk_en(clk_en),
+        .reset(reset),
+        .entry_btn(entry_btn),
+        .exit_btn(exit_btn),
+        .slot_led(slot_led),
+        .available_led(available_led),
+        .full_led(full_led),
+        .slot_led_en(slot_led_en),
+        .available_led_en(available_led_en),
+        .full_led_en(full_led_en)
+    );
+
+    initial begin
+        clk = 0;
+        forever #5 clk = ~clk;
+    end
+
+    initial begin
+        reset = 1;
+        entry_btn = 0;
+        exit_btn = 0;
+
+        #30;
+        reset = 0;
+
+        #30;
+        entry_btn = 1;
+        #30;
+        entry_btn = 0;
+
+        #50;
+        entry_btn = 1;
+        #30;
+        entry_btn = 0;
+
+        #50;
+        exit_btn = 1;
+        #30;
+        exit_btn = 0;
+
+        #50;
+        $finish;
+    end
+
+    initial begin
+        $dumpfile("smart_parking_tb.vcd");
+        $dumpvars(0, smart_parking_tb);
+    end
+
+endmodule
