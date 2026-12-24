@@ -1,0 +1,14 @@
+# FPGA generated build files
+build/
+
+# Simulation waveform dump files
+*.vcd
+
+# Temporary files
+*.tmp
+*.log
+*.bak
+
+# Editor and operating system files
+Thumbs.db
+.DS_Store
